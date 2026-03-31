@@ -1,0 +1,19 @@
+# ═══════════════════════════════════════════════════════════
+# CORE CONVEXITY — SCHEDULED TASKS
+# Copy these into: crontab -e
+# ═══════════════════════════════════════════════════════════
+
+# Congress scraper — daily at 7 AM EST (weekdays only)
+0 7 * * 1-5 cd ~/Desktop/Core\ Convexity\ App && python3 congress_scraper.py --year 2026 >> /tmp/cc-congress.log 2>&1
+
+# Edgar Form 4 insider scraper — daily at 7:30 AM EST (top 20 tickers)
+30 7 * * 1-5 cd ~/Desktop/Core\ Convexity\ App && python3 edgar_form4_scraper.py AAPL TSLA NVDA MSFT AMZN META GOOGL AMD SPY QQQ INTC IBM PARA PYPL DIS F GM WBA CVS T >> /tmp/cc-edgar.log 2>&1
+
+# Health check — every 6 hours
+0 */6 * * * curl -s https://your-app.vercel.app > /dev/null 2>&1 || echo "$(date) HEALTH CHECK FAILED" >> /tmp/cc-health.log
+
+# Git auto-commit scraped data — daily at 8 AM
+0 8 * * 1-5 cd ~/Desktop/Core\ Convexity\ App && git add data/ && git diff --cached --quiet || git commit -m "data: daily scraper update $(date +\%Y-\%m-\%d)" >> /tmp/cc-git.log 2>&1
+
+# Clean old logs — weekly Sunday midnight
+0 0 * * 0 rm -f /tmp/cc-*.log

@@ -1,0 +1,13 @@
+{
+  "name": "core-convexity-agent-bot",
+  "version": "1.0.0",
+  "description": "Discord bot that bridges to Claude Code for headless Core Convexity management",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "node bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1"
+  }
+}
